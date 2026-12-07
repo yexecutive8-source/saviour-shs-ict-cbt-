@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saviour SHS – Year 3 ICT First Semester CBT</title>
+<style>
+  :root{
+    --primary:#2c3e50; --accent:#3498db; --green:#2ecc71; --red:#e74c3c;
+    --orange:#f39c12; --bg1:#f5f7fa; --bg2:#c3cfe2;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
+    padding:20px; line-height:1.6; min-height:100vh; position:relative; margin:0;
+  }
+  .watermark{
+    position:fixed; top:50%; left:50%;
+    transform:translate(-50%,-50%) rotate(-45deg);
+    font-size:120px; color:rgba(0,0,0,0.03); font-weight:bold;
+    z-index:-1; white-space:nowrap; letter-spacing:8px; pointer-events:none;
+  }
+  .container{max-width:840px; margin:0 auto; position:relative; z-index:1;}
+  .header{
+    text-align:center; background:linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+    padding:25px; border-radius:15px 15px 0 0;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2); color:white; position:relative; overflow:hidden;
+  }
+  .header h1{color:#fff; margin:0; font-size:28px; font-weight:700; letter-spacing:1px; text-shadow:2px 2px 4px rgba(0,0,0,0.3);}
+  .header h2{color:#f1c40f; margin:8px 0 0; font-weight:600; font-size:18px;}
+  .school-badge{
+    display:inline-block; background:#fff; color:#2c3e50; padding:8px 20px;
+    border-radius:30px; font-weight:bold; font-size:14px; margin-top:12px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.2);
+  }
+  .box{
+    background:#fff; padding:30px; border-radius:0 0 15px 15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1); margin-bottom:20px;
+    position:relative; border-top:5px solid var(--accent);
+  }
+  .box::after{
+    content:"YOUNG EXECUTIVE"; position:absolute; bottom:10px; right:15px;
+    font-size:12px; color:rgba(0,0,0,0.15); font-weight:bold; font-style:italic; pointer-events:none;
+  }
+  .hidden{display:none !important;}
+  button{
+    padding:12px 24px; margin:8px 5px;
+    background:linear-gradient(135deg, var(--accent) 0%, #2980b9 100%);
+    color:#fff; border:none; border-radius:8px; cursor:pointer;
+    font-weight:600; font-size:15px; transition:all 0.3s ease;
+    box-shadow:0 4px 6px rgba(52,152,219,0.2); font-family:inherit;
+  }
+  button:hover{transform:translateY(-2px); box-shadow:0 6px 12px rgba(0,0,0,0.2);}
+  button:disabled{opacity:0.5; cursor:not-allowed; transform:none; box-shadow:none;}
+  .primary-btn{background:linear-gradient(135deg, var(--green) 0%, #27ae60 100%); font-size:18px; padding:15px 40px; font-weight:700;}
+  .option-label{
+    display:block; padding:15px; margin:10px 0;
+    border-left:4px solid var(--accent); background:#f8f9fa;
+    border-radius:8px; cursor:pointer; transition:all 0.2s ease;
+    position:relative; overflow:hidden; user-select:none;
+  }
+  .option-label::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:0;
+    background:var(--accent); opacity:0.1; transition:width 0.3s ease;
+  }
+  .option-label:hover::before{width:100%;}
+  .option-label:hover{background:#e8f4fc; transform:translateX(5px);}
+  .option-label.selected{background:#d4edda; border-left-color:#28a745;}
+  .option-label.selected::before{background:#28a745;}
+  .option-label input[type="radio"]{margin-right:10px; transform:scale(1.2);}
+  .form-group{margin:20px 0;}
+  .form-label{display:block; margin-bottom:8px; font-weight:bold; color:var(--primary);}
+  .form-input{
+    width:100%; padding:12px; border:2px solid #ddd; border-radius:8px;
+    font-size:16px; transition:border-color 0.3s ease; font-family:inherit;
+  }
+  .form-input:focus{border-color:var(--accent); outline:none; box-shadow:0 0 0 3px rgba(52,152,219,0.2);}
+  .info-card{background:#e8f4fc; padding:15px; border-radius:8px; margin:10px 0; border-left:4px solid var(--accent);}
+  .question-number{
+    display:inline-block; background:linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+    color:white; padding:8px 20px; border-radius:20px; font-size:14px;
+    box-shadow:0 4px 6px rgba(0,0,0,0.1);
+  }
+  .timer{
+    font-weight:bold; color:#fff; font-size:16px;
+    background:linear-gradient(135deg, var(--accent) 0%, #2980b9 100%);
+    padding:8px 16px; border-radius:20px; font-variant-numeric:tabular-nums;
+    box-shadow:0 4px 6px rgba(52,152,219,0.2);
+  }
+  .timer.warning{background:linear-gradient(135deg, var(--orange) 0%, #e67e22 100%); box-shadow:0 4px 6px rgba(243,156,18,0.3);}
+  .timer.critical{background:linear-gradient(135deg, var(--red) 0%, #c0392b 100%); animation:pulse 1s infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+  .progress-bar{height:10px; background:#ecf0f1; border-radius:5px; margin:20px 0; overflow:hidden; box-shadow:inset 0 2px 4px rgba(0,0,0,0.1);}
+  .progress-fill{height:100%; background:linear-gradient(90deg, var(--green), #27ae60); transition:width 0.3s ease;}
+  .result-correct{background:linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-left:4px solid #28a745; padding:15px; border-radius:5px; margin:10px 0;}
+  .result-incorrect{background:linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%); border-left:4px solid #dc3545; padding:15px; border-radius:5px; margin:10px 0;}
+  .solution-step{margin:10px 0; padding:10px 15px; background:#f8f9fa; border-left:3px solid var(--accent); border-radius:5px; box-shadow:0 2px 4px rgba(0,0,0,0.05);}
+  .solution-equation{
+    font-family:'Courier New', monospace; background:#e9ecef; padding:6px 10px;
+    margin:5px 0; border-radius:4px; display:inline-block; font-size:15px;
+  }
+  .solution-final{background:#d4edda; border-left:4px solid #28a745; padding:12px 16px; margin-top:12px; font-weight:bold; border-radius:5px;}
+  .navigation{display:flex; justify-content:center; gap:15px; margin-top:30px; padding-top:20px; border-top:2px solid #eee; flex-wrap:wrap;}
+  .score-display{
+    background:linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+    color:white; padding:25px; border-radius:10px; text-align:center;
+    font-size:20px; margin:20px 0; box-shadow:0 8px 16px rgba(0,0,0,0.2);
+  }
+  .kbd-hint{margin-top:20px; padding:12px; background:#f5f5f5; border-radius:8px; text-align:center; font-size:14px;}
+  .topic-tag{
+    display:inline-block; background:#E3F2FD; color:#1976D2;
+    padding:3px 10px; border-radius:12px; font-size:12px; margin-left:8px; vertical-align:middle;
+  }
+  .topic-tag.plane{background:#E8F5E9; color:#1B5E20;}
+  .topic-tag.prism{background:#FFF3E0; color:#E65100;}
+  .topic-tag.cylinder{background:#F3E5F5; color:#6A1B9A;}
+  .topic-tag.cone{background:#FCE4EC; color:#AD1457;}
+  .topic-tag.solid{background:#E0F7FA; color:#00695C;}
+  .dok-badge{
+    display:inline-block; padding:3px 10px; border-radius:12px; font-size:11px;
+    font-weight:bold; margin-left:6px; vertical-align:middle;
+  }
+  .dok-badge.dok2{background:#FFF3E0; color:#E65100;}
+  .dok-badge.dok3{background:#FFCDD2; color:#B71C1C;}
+  .q-text{
+    font-size:17px; line-height:1.8; background:#f8f9fa; padding:18px;
+    border-radius:8px; border-left:4px solid var(--accent); margin:12px 0;
+  }
+  .diagram-box{
+    text-align:center; padding:12px; background:#fafafa;
+    border-radius:8px; margin:12px 0; border:1px solid #eee;
+  }
+  .diagram-box svg{max-width:100%; height:auto;}
+  @media print{
+    body{background:#fff; padding:0;}
+    .watermark, button, .navigation, #loginScreen, #testScreen{display:none !important;}
+    .box{box-shadow:none; border:1px solid #ddd;}
+    .header{background:#fff !important; color:#000 !important;}
+    .header h1, .header h2{color:#000 !important; text-shadow:none !important;}
+  }
+  @media (max-width:600px){
+    .header h1{font-size:20px;}
+    .header h2{font-size:14px;}
+    .navigation{flex-direction:column;}
+    .navigation button{width:100%;}
+    .watermark{font-size:70px;}
+    body{padding:10px;}
+    .box{padding:20px;}
+  }
+
+/* BLACK AND GOLD — YOUNG EXECUTIVE */
+:root{--primary:#f2c14e;--accent:#d4a017;--green:#c99a20;--red:#b83b3b;--orange:#e0a526;--bg1:#080808;--bg2:#171717}
+body{background:radial-gradient(circle at top,#242018 0%,#090909 55%,#050505 100%);color:#f5f0df}
+.watermark{color:rgba(212,160,23,.055)}
+.header{background:linear-gradient(135deg,#050505 0%,#252014 55%,#8a6410 100%);border:1px solid #b88a18}
+.header h1{color:#f8d978}.header h2{color:#fff0b3}
+.school-badge{background:#d4a017;color:#080808}
+.box{background:#111;color:#f4efdf;border:1px solid #6f5415;border-top:5px solid #d4a017;box-shadow:0 12px 35px rgba(0,0,0,.45)}
+.box::after{color:rgba(212,160,23,.18)}
+button{background:linear-gradient(135deg,#e2b93b,#9a6e08);color:#090909;box-shadow:0 4px 10px rgba(212,160,23,.18)}
+.primary-btn{background:linear-gradient(135deg,#f4d36d,#b8860b);color:#090909}
+.option-label{background:#1b1b1b;color:#f4efdf;border-left:4px solid #c99a20}
+.option-label:hover{background:#292315}.option-label.selected{background:#3a2e12;border-left-color:#f2c14e;color:#fff4ca}
+.option-label input[type=radio]{accent-color:#e2b93b}
+.form-label{color:#f2d477}.form-input{background:#080808;color:#fff;border:2px solid #705719}
+.form-input:focus{border-color:#e2b93b;box-shadow:0 0 0 3px rgba(212,160,23,.18)}
+.info-card{background:#211b0d;color:#f5edda;border-left:4px solid #d4a017}
+.question-number,.timer,.score-display{background:linear-gradient(135deg,#9b7418,#29200b);color:#fff1bd;border:1px solid #d4a017}
+.timer.warning{background:linear-gradient(135deg,#a66c10,#5d3905)}.timer.critical{background:linear-gradient(135deg,#a52a2a,#5b1010)}
+.progress-bar{background:#302816}.progress-fill{background:linear-gradient(90deg,#8f6710,#f5d66e)}
+.q-text{background:#1c1a15;color:#fff3cd;border-left:4px solid #d4a017}
+.kbd-hint{background:#201b10;color:#e8d9ad}
+.topic-tag,.topic-tag.plane,.topic-tag.prism,.topic-tag.cylinder,.topic-tag.cone,.topic-tag.solid,.dok-badge.dok2,.dok-badge.dok3{background:#33280e;color:#f2d477}
+.result-correct{background:#172016;color:#d9f0cf;border-left:4px solid #8bb56b}
+.result-incorrect{background:#291515;color:#f3d1d1;border-left:4px solid #c65b5b}
+.solution-step,.solution-final{background:#211d13;color:#f4e8c5;border-left-color:#d4a017}
+.solution-equation{background:#0d0d0d;color:#f2d477}
+.diagram-box{background:#191919;border-color:#4a3a16}.navigation{border-top-color:#493916}
+#resultsScreen h2,#resultsScreen h3,#resultsScreen h4,#resultsScreen h5{color:#f2d477!important}
+#studentInfo{background:#201a0c!important;color:#f4e8c5;border-color:#a77d15!important}
+#confirmModal>div{background:#151515!important;color:#f5edda;border:1px solid #b88a18}
+#confirmModal h3,#confirmModal p{color:#f5edda!important}
+@media print{body{background:#fff;color:#000}.box{background:#fff;color:#000}.header{background:#fff!important}.header h1,.header h2{color:#000!important}}
+
+</style>
+</head>
+<body>
+<div class="watermark">YOUNG EXECUTIVE</div>
+
+<div class="container">
+  <!-- HEADER -->
+  <div class="header">
+    <h1>SAVIOUR SENIOR HIGH SCHOOL</h1>
+    <h2>ICT — Year 3 First Semester CBT</h2>
+    <div class="school-badge">30 QUESTIONS • 45 MIN • SINGLE PLAYER</div>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="box" id="loginScreen">
+    <h3>📚 Assessment Instructions</h3>
+    <div class="info-card">
+      <p><strong>Topics Covered — Year 3 First Semester:</strong></p>
+      <ul style="margin:8px 0;">
+        <li><b>Cloud Presentation Software</b> — creating, accessing, storing and sharing presentations</li>
+        <li><b>Animations and Transitions</b> — applying effects to objects and slides</li>
+        <li><b>Presentation Design</b> — themes, slide formatting and effective layouts</li>
+        <li><b>Slides, Tables, Charts and Graphs</b> — presenting information clearly</li>
+        <li><b>Interactivity and Hyperlinks</b> — linking slides, files and webpages</li>
+        <li><b>Desktop Publishing</b> — page layout, colour management, text boxes, WordArt, picture frames and alignment</li>
+      </ul>
+      <p><strong>Question types:</strong></p>
+      <ul style="margin:8px 0;">
+        <li><span class="dok-badge dok2">DoK 2</span> — Skills &amp; Concepts (14 questions)</li>
+        <li><span class="dok-badge dok3">DoK 3</span> — Strategic Thinking / Application <em>with diagrams</em> (6 questions)</li>
+      </ul>
+      <p><strong>Duration:</strong> 45 minutes • <strong>Questions per attempt:</strong> 30 • <strong>Mode:</strong> Individual test</p>
+      <p><strong>Note:</strong> Use π = 22/7 unless told otherwise.</p>
+      <p><strong>Individual test:</strong> Enter your name and class. Each student completes their own test of 30 questions.</p><p><strong>Randomization:</strong> 30 questions are selected from the 100-question bank and both questions and options are shuffled on every attempt.</p>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="studentName">Student Name:</label>
+      <input type="text" id="studentName" class="form-input" placeholder="Enter your full name" maxlength="50" autocomplete="name">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="studentClass">Class:</label>
+      <input type="text" id="studentClass" class="form-input" placeholder="e.g., SHS 2 Science" maxlength="50" autocomplete="off">
+    </div>
+
+    <div style="text-align:center; margin-top:25px;">
+      <button onclick="startTest()" class="primary-btn">🚀 Start Exam</button>
+    </div>
+  </div>
+
+  <!-- TEST -->
+  <div class="box hidden" id="testScreen">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+      <div class="question-number">Question <span id="currentQ">1</span> of 30</div>
+      <div class="timer" id="timerDisplay">⏱️ 30:00</div>
+      <div style="color:#666; font-weight:500;"><span id="studentDisplay"></span></div>
+    </div>
+
+    <div class="progress-bar">
+      <div id="progressFill" class="progress-fill" style="width:5%;"></div>
+    </div>
+
+    <div id="questionContainer" style="min-height:350px;"></div>
+
+    <div class="navigation" id="navBar">
+      <button onclick="prevQuestion()" style="background:linear-gradient(135deg,#95a5a6 0%,#7f8c8d 100%);">◀ Previous</button>
+      <button onclick="nextQuestion()" id="nextBtn" style="background:linear-gradient(135deg,var(--green) 0%,#27ae60 100%);">Next ▶</button>
+      <button onclick="submitTest()" id="submitBtn" style="background:linear-gradient(135deg,var(--red) 0%,#c0392b 100%);">✓ Submit Exam</button>
+    </div>
+
+    <div class="kbd-hint">
+      <b>Keyboard:</b> ← Previous | → Next | 1–4 or A–D Answer | Ctrl+Enter Submit
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="box hidden" id="resultsScreen">
+    <h2 style="text-align:center; color:var(--primary); border-bottom:2px solid var(--accent); padding-bottom:15px;">📊 Exam Results</h2>
+    <div id="studentInfo" style="background:linear-gradient(135deg,#e8f4fc 0%,#d6eaf8 100%); padding:20px; border-radius:10px; margin:20px 0; border:2px solid var(--accent);"></div>
+    <div class="score-display" id="finalScore"></div>
+    <div id="resultsContainer"></div>
+    <div style="text-align:center; margin-top:30px; padding-top:20px; border-top:2px solid #eee;">
+      <button onclick="restartTest()" style="background:linear-gradient(135deg,#9b59b6 0%,#8e44ad 100%); padding:15px 40px; font-size:16px; font-weight:700;">🔄 Retake Exam</button>
+      <button onclick="window.print()" style="background:linear-gradient(135deg,var(--accent) 0%,#2980b9 100%); padding:15px 40px; font-size:16px; font-weight:700;">🖨️ Print Results</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   SVG DIAGRAM HELPERS
+   ============================================================ */
+const diagrams = {
+  sector: () => `
+    <svg viewBox="0 0 200 170" width="220">
+      <circle cx="40" cy="135" r="80" fill="none" stroke="#bbb" stroke-dasharray="3,3"/>
+      <path d="M40,135 L120,135 A80,80 0 0,0 80,65.7 Z"
+            fill="rgba(52,152,219,0.35)" stroke="#3498db" stroke-width="2"/>
+      <line x1="40" y1="135" x2="120" y2="135" stroke="#e74c3c" stroke-width="1.8"/>
+      <line x1="40" y1="135" x2="80"  y2="65.7" stroke="#e74c3c" stroke-width="1.8"/>
+      <text x="66" y="150" font-size="12" fill="#e74c3c">r = 21 cm</text>
+      <text x="95" y="82" font-size="12" fill="#2c3e50">arc = 22 cm</text>
+      <circle cx="40" cy="135" r="2.5" fill="#2c3e50"/>
+    </svg>`,
+  compound: () => `
+    <svg viewBox="0 0 180 230" width="180">
+      <path d="M90,20 L130,100 L50,100 Z"
+            fill="rgba(231,76,60,0.3)" stroke="#e74c3c" stroke-width="2"/>
+      <ellipse cx="90" cy="100" rx="40" ry="7"
+            fill="rgba(231,76,60,0.2)" stroke="#e74c3c" stroke-width="1.5"/>
+      <rect x="50" y="100" width="80" height="90"
+            fill="rgba(52,152,219,0.3)" stroke="#3498db" stroke-width="2"/>
+      <ellipse cx="90" cy="190" rx="40" ry="7"
+            fill="rgba(52,152,219,0.3)" stroke="#3498db" stroke-width="1.5"/>
+      <line x1="135" y1="20" x2="135" y2="100" stroke="#e74c3c" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <line x1="135" y1="100" x2="135" y2="190" stroke="#3498db" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <text x="140" y="65" font-size="11" fill="#e74c3c">h = 6 cm</text>
+      <text x="140" y="150" font-size="11" fill="#3498db">h = 10 cm</text>
+      <text x="10" y="98" font-size="11" fill="#2c3e50">r = 7 cm</text>
+    </svg>`,
+  cylinderPaint: () => `
+    <svg viewBox="0 0 170 200" width="170">
+      <rect x="40" y="40" width="80" height="120"
+            fill="rgba(52,152,219,0.3)" stroke="#3498db" stroke-width="2"/>
+      <ellipse cx="80" cy="40" rx="40" ry="8"
+            fill="rgba(52,152,219,0.4)" stroke="#3498db" stroke-width="2"/>
+      <ellipse cx="80" cy="160" rx="40" ry="8"
+            fill="rgba(52,152,219,0.3)" stroke="#3498db" stroke-width="1.5"/>
+      <line x1="80" y1="40" x2="120" y2="40" stroke="#e74c3c" stroke-width="1.8"/>
+      <text x="82" y="32" font-size="11" fill="#e74c3c">r = 3.5 m</text>
+      <line x1="130" y1="40" x2="130" y2="160" stroke="#2c3e50" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="135" y="105" font-size="11" fill="#2c3e50">h = 10 m</text>
+      <text x="80" y="185" font-size="10" fill="#666" text-anchor="middle">(curved surface only)</text>
+    </svg>`,
+  coneReverse: () => `
+    <svg viewBox="0 0 190 200" width="190">
+      <path d="M95,20 L145,160 L45,160 Z"
+            fill="rgba(231,76,60,0.3)" stroke="#e74c3c" stroke-width="2"/>
+      <ellipse cx="95" cy="160" rx="50" ry="9"
+            fill="rgba(231,76,60,0.2)" stroke="#e74c3c" stroke-width="2"/>
+      <line x1="95" y1="20" x2="95" y2="160" stroke="#666" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="100" y="95" font-size="12" fill="#2c3e50">h = ?</text>
+      <line x1="45" y1="160" x2="145" y2="160" stroke="#2c3e50" stroke-width="1.5"/>
+      <text x="65" y="182" font-size="12" fill="#2c3e50">diameter = 28 cm</text>
+    </svg>`,
+  cuboidDiag: () => `
+    <svg viewBox="0 0 220 200" width="220">
+      <rect x="20" y="80" width="90" height="70"
+            fill="rgba(52,152,219,0.2)" stroke="#3498db" stroke-width="2"/>
+      <rect x="70" y="45" width="90" height="70"
+            fill="rgba(52,152,219,0.1)" stroke="#3498db" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <line x1="20"  y1="80"  x2="70"  y2="45"  stroke="#3498db" stroke-width="1.5"/>
+      <line x1="110" y1="80"  x2="160" y2="45"  stroke="#3498db" stroke-width="1.5"/>
+      <line x1="110" y1="150" x2="160" y2="115" stroke="#3498db" stroke-width="1.5"/>
+      <line x1="20"  y1="150" x2="70"  y2="115" stroke="#3498db" stroke-width="1.5"/>
+      <line x1="20"  y1="150" x2="160" y2="45"
+            stroke="#e74c3c" stroke-width="2.5" stroke-dasharray="6,3"/>
+      <text x="55"  y="170" font-size="12" fill="#2c3e50">8 cm</text>
+      <text x="133" y="148" font-size="12" fill="#2c3e50">6 cm</text>
+      <text x="168" y="82"  font-size="12" fill="#2c3e50">10 cm</text>
+      <text x="80"  y="105" font-size="12" fill="#e74c3c" font-weight="bold">d = ?</text>
+    </svg>`,
+  waterTransfer: () => `
+    <svg viewBox="0 0 330 215" width="330">
+      <rect x="35" y="60" width="80" height="110"
+            fill="none" stroke="#3498db" stroke-width="2"/>
+      <ellipse cx="75" cy="60" rx="40" ry="8"
+            fill="rgba(52,152,219,0.4)" stroke="#3498db" stroke-width="2"/>
+      <ellipse cx="75" cy="170" rx="40" ry="8"
+            fill="none" stroke="#3498db" stroke-width="1.5"/>
+      <rect x="35" y="112" width="80" height="58" fill="rgba(52,152,219,0.5)"/>
+      <ellipse cx="75" cy="112" rx="40" ry="8" fill="rgba(52,152,219,0.75)"/>
+      <text x="75" y="52"  text-anchor="middle" font-size="11" fill="#2c3e50">diam = 14 cm</text>
+      <text x="75" y="147" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">water</text>
+      <text x="75" y="192" text-anchor="middle" font-size="11" fill="#2c3e50">depth = 10 cm</text>
+      <text x="165" y="122" text-anchor="middle" font-size="30" fill="#e74c3c">→</text>
+      <path d="M235,60 L295,170 L175,170 Z"
+            fill="rgba(231,76,60,0.3)" stroke="#e74c3c" stroke-width="2"/>
+      <ellipse cx="235" cy="170" rx="60" ry="9"
+            fill="rgba(231,76,60,0.2)" stroke="#e74c3c" stroke-width="2"/>
+      <line x1="235" y1="60" x2="235" y2="170" stroke="#666" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="242" y="118" font-size="12" fill="#2c3e50">h = ?</text>
+      <text x="235" y="196" text-anchor="middle" font-size="11" fill="#2c3e50">r = 7 cm</text>
+    </svg>`
+};
+
+/* ============================================================
+   20 MENSURATION QUESTIONS
+   ============================================================ */
+const originalQuestions = [
+  {
+    topic:"Cloud Presentations", dok:2,
+    question:`Which statement best describes cloud-based presentation software?`,
+    options:["It works only without an internet connection","It allows users to create and access presentations online","It is used only to edit photographs","It cannot be shared with other users"],
+    answer:1,
+    solution:["Cloud-based presentation software runs through an online service.","Users can create, store and access presentations through the internet.","Many platforms also allow sharing and collaboration."]
+  },
+  {
+    topic:"Cloud Presentations", dok:2,
+    question:`Which of the following is an example of a cloud-based presentation application?`,
+    options:["Google Slides","Windows Calculator","Notepad","File Explorer"],
+    answer:0,
+    solution:["Google Slides is an online presentation application.","It allows users to create, edit, store and share slide presentations."]
+  },
+  {
+    topic:"Cloud Presentations", dok:2,
+    question:`What is the main advantage of storing a presentation in cloud storage?`,
+    options:["It makes the computer run without electricity","It prevents every possible editing mistake","The file can be accessed from supported devices with an internet connection","It automatically converts every slide into a video"],
+    answer:2,
+    solution:["Cloud storage keeps a copy of the file on an online service.","A user can sign in from another supported device and access the presentation."]
+  },
+  {
+    topic:"Animation and Transitions", dok:2,
+    question:`In presentation software, what is an animation effect?`,
+    options:["An effect applied to an object or text on a slide","A setting that changes the computer password","A tool for deleting a slide","A method of connecting a printer"],
+    answer:0,
+    solution:["Animation effects control how objects such as text, pictures or shapes appear, move or disappear on a slide.","They are different from slide transitions, which affect movement between slides."]
+  },
+  {
+    topic:"Animation and Transitions", dok:2,
+    question:`Which feature controls the visual effect used when moving from one slide to the next?`,
+    options:["WordArt","Slide transition","Text box","Spell check"],
+    answer:1,
+    solution:["A slide transition is the visual effect that occurs when one slide changes to another.","Animation is usually applied to objects within a slide."]
+  },
+  {
+    topic:"Presentation Design", dok:2,
+    question:`Why should a presenter use a consistent theme throughout a presentation?`,
+    options:["To make every slide contain more text","To prevent the audience from reading the slides","To give the slides a uniform and organised appearance","To remove all pictures from the presentation"],
+    answer:2,
+    solution:["A consistent theme applies coordinated colours, fonts and design elements.","This makes the presentation look organised and easier to follow."]
+  },
+  {
+    topic:"Slides and Tables", dok:2,
+    question:`Which tool is most suitable for presenting learners' names and marks in rows and columns on a slide?`,
+    options:["A table","A transition","A slide show timer","A theme"],
+    answer:0,
+    solution:["A table arranges information into rows and columns.","It is suitable for displaying structured information such as names and marks."]
+  },
+  {
+    topic:"Charts and Graphs", dok:2,
+    question:`A teacher wants to compare the number of students in four different classes. Which chart is most suitable?`,
+    options:["A bar or column chart","A picture frame","A text animation","A slide transition"],
+    answer:0,
+    solution:["Bar and column charts make comparisons between categories clear.","Each class can be represented by a separate bar or column."]
+  },
+  {
+    topic:"Charts and Graphs", dok:2,
+    question:`Which chart is commonly used to show how a whole is divided into parts?`,
+    options:["Line chart","Pie chart","Flowchart","Scatter plot"],
+    answer:1,
+    solution:["A pie chart divides a circle into sectors.","Each sector represents a proportion or percentage of the whole."]
+  },
+  {
+    topic:"Interactivity and Hyperlinks", dok:2,
+    question:`What is the function of a hyperlink in a presentation?`,
+    options:["It changes the screen brightness","It connects text or an object to another slide, file or webpage","It checks the spelling of every word","It automatically prints the presentation"],
+    answer:1,
+    solution:["A hyperlink is a clickable connection.","It can take the viewer to another slide, a document, or a webpage."]
+  },
+  {
+    topic:"Desktop Publishing", dok:2,
+    question:`What is the main purpose of desktop publishing (DTP) software?`,
+    options:["To design and arrange page layouts for publications","To repair damaged computer hardware","To calculate mathematical equations only","To control a computer network"],
+    answer:0,
+    solution:["Desktop publishing software is used to design page layouts.","It combines text and graphics to produce items such as flyers, brochures, newsletters and posters."]
+  },
+  {
+    topic:"Desktop Publishing", dok:2,
+    question:`Which publication is most appropriately created using desktop publishing software?`,
+    options:["A computer operating system","A school newsletter","A network cable","A computer processor"],
+    answer:1,
+    solution:["A school newsletter is a publication containing arranged text and images.","DTP software provides tools for organising these elements on pages."]
+  },
+  {
+    topic:"Colour Management", dok:2,
+    question:`Why is colour management important in desktop publishing?`,
+    options:["It ensures colours are handled consistently across devices and output","It increases the physical size of the monitor","It removes all images from a page","It prevents users from saving files"],
+    answer:0,
+    solution:["Different screens and printers may display or reproduce colours differently.","Colour management helps maintain predictable and consistent colour appearance."]
+  },
+  {
+    topic:"Text and Graphics", dok:2,
+    question:`Which feature is used to place text at a chosen position on a publication page?`,
+    options:["Text box","Slide transition","Browser tab","Recycle Bin"],
+    answer:0,
+    solution:["A text box is a container for text.","It can be positioned and resized to organise information on a page."]
+  },
+  {
+    topic:"Text and Graphics", dok:2,
+    question:`What is WordArt commonly used for?`,
+    options:["Creating decorative or stylised text","Checking internet speed","Making a computer backup","Creating a database password"],
+    answer:0,
+    solution:["WordArt applies decorative formatting to text.","It is often used for headings, titles and short highlighted phrases."]
+  },
+  {
+    topic:"Presentation Design", dok:3,
+    question:`A student is preparing a presentation for a school assembly. The slides contain long paragraphs in small font. What is the best improvement?`,
+    options:["Add even more paragraphs to each slide","Use concise points, readable font sizes and suitable visuals","Use a different transition on every line","Make all text the same colour as the background"],
+    answer:1,
+    solution:["The audience should be able to read and understand the slides quickly.","Use short key points, readable font sizes and relevant visuals.","Keep the design consistent and explain extra details verbally."]
+  },
+  {
+    topic:"Charts and Graphs", dok:3,
+    question:`A class survey records students' favourite sports: football 20, athletics 10, basketball 5 and volleyball 5. Which display best communicates the comparison between the four sports?`,
+    options:["A bar chart with one bar for each sport","A decorative WordArt heading only","A blank slide with a transition","A picture frame without labels"],
+    answer:0,
+    solution:["The data contains four categories with values to compare.","A bar chart shows the size of each category clearly.","The bars should be labelled with the sports and their values."]
+  },
+  {
+    topic:"Interactivity and Hyperlinks", dok:3,
+    question:`A presentation has a contents slide with links to the sections: Introduction, Results and Conclusion. What is the main benefit of these hyperlinks?`,
+    options:["They make the presentation impossible to edit","They allow the presenter to jump directly to a selected section","They automatically correct all spelling errors","They reduce the number of slides to one"],
+    answer:1,
+    solution:["Each hyperlink can point to a specific slide or section.","The presenter can select a section from the contents slide without moving through every slide in order."]
+  },
+  {
+    topic:"Desktop Publishing", dok:3,
+    question:`A school is designing a one-page flyer for its science exhibition. Which layout choice is most effective?`,
+    options:["Place all text in one crowded paragraph","Use a clear heading, organised details, relevant images and readable spacing","Use many unrelated fonts and colours","Hide the date and venue in tiny text"],
+    answer:1,
+    solution:["A good flyer should communicate its purpose and key details quickly.","A clear heading attracts attention; organised information, relevant images and readable spacing improve understanding.","Important details such as date, time and venue should be easy to find."]
+  },
+  {
+    topic:"Colour Management", dok:3,
+    question:`A brochure looks bright on a computer screen but prints with dull colours. What should the designer consider first?`,
+    options:["The differences between screen and printer colour systems and colour settings","Changing the computer's keyboard","Removing all text boxes","Adding more slide transitions"],
+    answer:0,
+    solution:["Screens display light, while printers use inks or toners to reproduce colour.","The designer should check colour settings, the printer profile and the intended output process.","A colour proof or test print can help identify differences before producing many copies."]
+  }
+];
+
+
+/* Additional Year 3 ICT question bank */
+const extraQuestions = [{"topic":"Cloud Presentations","dok":2,"question":"Which feature lets several learners edit one online presentation?","options":["Collaborative editing","Spell check","Screen saver","Print preview"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Collaborative editing.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Cloud Presentations","dok":2,"question":"What does view-only permission allow?","options":["Read without editing","Delete slides","Change the theme","Invite editors"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Read without editing.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Cloud Presentations","dok":2,"question":"Why use version history?","options":["Restore or inspect earlier versions","Change screen brightness","Add sound","Print notes"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Restore or inspect earlier versions.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Cloud Presentations","dok":2,"question":"What should be checked before presenting from a cloud service?","options":["Internet access and account sign-in","Keyboard colour","Printer paper size","Desktop wallpaper"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Internet access and account sign-in.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Cloud Presentations","dok":2,"question":"Which practice protects a shared presentation?","options":["Give access only to intended people","Share the password publicly","Allow everyone to edit","Post private data"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Give access only to intended people.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Cloud Presentations","dok":2,"question":"What is a possible limitation of cloud presentation software?","options":["Some features need internet access","It cannot contain pictures","It cannot save files","It cannot use text"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Some features need internet access.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Cloud Presentations","dok":2,"question":"A learner wants to edit a presentation on another computer. What is useful?","options":["Store it in a cloud account","Save it only on the first computer","Print every slide","Take screenshots only"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Store it in a cloud account.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Cloud Presentations","dok":2,"question":"What does an editor permission allow?","options":["Make changes to the presentation","Only view the slides","Only download a picture","Only read the title"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Make changes to the presentation.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Cloud Presentations","dok":2,"question":"Why should a learner sign out on a shared computer?","options":["To protect the account","To add animations","To increase font size","To change the theme"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: To protect the account.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Cloud Presentations","dok":2,"question":"What is a shared link used for?","options":["Giving others access to a file","Changing slide dimensions","Creating a chart","Formatting a paragraph"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Giving others access to a file.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Animation and Transitions","dok":2,"question":"What controls the visual effect between two slides?","options":["Slide transition","Text box","WordArt","Table"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Slide transition.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Animation and Transitions","dok":2,"question":"What is an animation effect applied to?","options":["An object or text on a slide","The computer password","The printer cable","The file folder"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: An object or text on a slide.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Animation and Transitions","dok":2,"question":"Which setting controls how long an animation lasts?","options":["Duration","Margin","Font family","Slide size"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Duration.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Animation and Transitions","dok":2,"question":"What does an animation delay control?","options":["How long before an effect starts","The number of slides","The chart title","The page orientation"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: How long before an effect starts.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Animation and Transitions","dok":2,"question":"Which start option begins an effect when the presenter clicks?","options":["On Click","With Previous","After Previous","At shutdown"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: On Click.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Animation and Transitions","dok":2,"question":"What does With Previous mean?","options":["The effect starts with the preceding effect","The effect deletes the previous slide","The effect starts after printing","The effect changes the theme"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: The effect starts with the preceding effect.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Animation and Transitions","dok":2,"question":"Why should animations be used carefully?","options":["Too many can distract the audience","They always damage files","They prevent saving","They remove headings"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Too many can distract the audience.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Animation and Transitions","dok":2,"question":"Which effect can make a heading appear gradually?","options":["Fade","Crop","Merge cells","Spell check"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Fade.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Animation and Transitions","dok":2,"question":"What is the purpose of an animation pane?","options":["Manage the order and timing of effects","Manage passwords","Change printer ink","Create folders"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Manage the order and timing of effects.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Animation and Transitions","dok":2,"question":"Which choice suits a formal school presentation?","options":["A few consistent effects","Flashing effects on every object","Random effects on every line","Continuous spinning text"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: A few consistent effects.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Presentation Design","dok":2,"question":"Why use a consistent theme?","options":["To give slides a uniform appearance","To add more paragraphs","To hide information","To prevent editing"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: To give slides a uniform appearance.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Presentation Design","dok":2,"question":"Which font is usually best for projected slides?","options":["A clear, simple font","A decorative font for every line","Tiny narrow lettering","Several fonts in one sentence"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: A clear, simple font.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Presentation Design","dok":2,"question":"What is white space in slide design?","options":["Empty space that organises content","A white cable","A blank file","A transition effect"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Empty space that organises content.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Presentation Design","dok":2,"question":"Why is colour contrast important?","options":["It makes text easier to read","It increases file size","It hides headings","It prevents sharing"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: It makes text easier to read.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Presentation Design","dok":2,"question":"What should a title slide do?","options":["Introduce the topic and presenter","Show only the final marks","List every paragraph","Display unrelated pictures"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Introduce the topic and presenter.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Presentation Design","dok":2,"question":"Which layout is useful for comparing two ideas?","options":["A two-column layout","A blank slide","A title-only slide","A slide with no placeholders"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: A two-column layout.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Presentation Design","dok":2,"question":"What should a conclusion slide contain?","options":["A brief summary of key points","A new unrelated topic","Only decorative shapes","Tiny unreadable text"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: A brief summary of key points.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Presentation Design","dok":2,"question":"What is the benefit of slide master features?","options":["Keep repeated formatting consistent","Automatically write a speech","Block all editing","Delete duplicate files"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Keep repeated formatting consistent.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Presentation Design","dok":2,"question":"Which practice helps an audience follow a presentation?","options":["Use clear headings and logical order","Arrange slides randomly","Use unexplained abbreviations","Put everything on one slide"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Use clear headings and logical order.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Presentation Design","dok":2,"question":"A slide is crowded with long paragraphs. What is the best improvement?","options":["Use concise points and readable visuals","Add more paragraphs","Shrink all text","Remove the title"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Use concise points and readable visuals.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Slides and Tables","dok":2,"question":"What is the intersection of a row and column called?","options":["Cell","Slide","Theme","Transition"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Cell.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Slides and Tables","dok":2,"question":"Which command adds another row to a table?","options":["Insert row","Apply transition","Crop image","Change slide size"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Insert row.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Slides and Tables","dok":2,"question":"Why should table headings be clear?","options":["They explain the information in each column","They prevent editing","They replace the data","They create hyperlinks"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: They explain the information in each column.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Slides and Tables","dok":2,"question":"What is merging table cells?","options":["Combining selected cells into one","Deleting the table","Turning it into a video","Adding a transition"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Combining selected cells into one.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Slides and Tables","dok":2,"question":"Which feature can make table headings stand out?","options":["Bold text and suitable shading","Tiny font","Low contrast","Random animation"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Bold text and suitable shading.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Slides and Tables","dok":2,"question":"A table contains too much information for one slide. What should be done?","options":["Simplify it or split it across slides","Make text unreadably small","Remove all headings","Use flashing effects"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Simplify it or split it across slides.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Slides and Tables","dok":2,"question":"Which alignments can be used in table cells?","options":["Left, centre and right","Animation, audio and video","Online, offline and cloud","Open, save and close"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Left, centre and right.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Slides and Tables","dok":2,"question":"What is a table best suited for?","options":["Organising information in rows and columns","Showing movement between slides","Adding sound effects","Changing a password"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Organising information in rows and columns.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Slides and Tables","dok":2,"question":"A timetable shows days and activities. Which object is suitable?","options":["A table","A transition","WordArt only","A hyperlink only"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: A table.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Slides and Tables","dok":2,"question":"Why use borders in a table?","options":["To distinguish rows, columns or sections","To animate the slide","To connect to the internet","To change the file type"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: To distinguish rows, columns or sections.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Charts and Graphs","dok":2,"question":"Which chart is useful for showing a trend over time?","options":["Line chart","WordArt","Picture frame","Transition"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Line chart.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Charts and Graphs","dok":2,"question":"Which chart commonly shows parts of a whole?","options":["Pie chart","Flowchart","Text box","Slide sorter"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Pie chart.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Charts and Graphs","dok":2,"question":"Which chart is suitable for comparing sales in four branches?","options":["Column chart","Decorative heading","Picture frame","Transition"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Column chart.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Charts and Graphs","dok":2,"question":"What should a chart title explain?","options":["The subject of the data","The presenter's password","The file location","The slide transition"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: The subject of the data.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Charts and Graphs","dok":2,"question":"Why are axis labels important?","options":["They explain what the axes represent","They add animation","They hide data","They change the theme"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: They explain what the axes represent.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Charts and Graphs","dok":2,"question":"What does a chart legend explain?","options":["The meaning of colours or data series","The computer purchase date","The slide number","The file password"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: The meaning of colours or data series.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Charts and Graphs","dok":2,"question":"A graph has no title or labels. What may happen?","options":["The audience may misunderstand the data","It becomes a hyperlink","The file cannot open","It prints automatically"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: The audience may misunderstand the data.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Charts and Graphs","dok":2,"question":"Which chart can compare favourite subjects among learners?","options":["A labelled bar chart","A blank slide","A transition effect","A heading only"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: A labelled bar chart.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Charts and Graphs","dok":2,"question":"Why avoid misleading chart scales?","options":["They can distort how differences appear","They improve spelling","They reduce slides","They add hyperlinks"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: They can distort how differences appear.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Charts and Graphs","dok":2,"question":"What does a data series represent?","options":["A set of related data values","A slide transition","A page margin","A font style"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: A set of related data values.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Interactivity and Hyperlinks","dok":2,"question":"What is a hyperlink?","options":["A clickable connection to a slide, file or webpage","A spelling tool","A printer setting","A slide background"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: A clickable connection to a slide, file or webpage.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Interactivity and Hyperlinks","dok":2,"question":"What is an internal hyperlink used for?","options":["Moving to another slide in the same presentation","Opening the computer case","Changing screen resolution","Deleting a folder"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Moving to another slide in the same presentation.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Interactivity and Hyperlinks","dok":2,"question":"How should a hyperlink be tested?","options":["Run the slide show and click it","Change the font","Print the title slide","Rename the computer"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Run the slide show and click it.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Interactivity and Hyperlinks","dok":2,"question":"A webpage link does not open. What should be checked?","options":["The web address and internet connection","The background colour","The table border","The slide number"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: The web address and internet connection.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Interactivity and Hyperlinks","dok":2,"question":"Why use descriptive hyperlink text?","options":["It tells viewers where the link leads","It makes the link invisible","It stops the link opening","It changes slide size"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: It tells viewers where the link leads.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Interactivity and Hyperlinks","dok":2,"question":"Which is a useful navigation button?","options":["A Home button linked to the contents slide","An unlinked decorative circle","An image with no action","A title with no link"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: A Home button linked to the contents slide.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Interactivity and Hyperlinks","dok":2,"question":"What should be considered before linking to a website?","options":["Whether the destination is reliable and appropriate","Whether the font is large","Whether the slide has a border","Whether the mouse is wireless"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Whether the destination is reliable and appropriate.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Interactivity and Hyperlinks","dok":2,"question":"A button moves to the next section. What does it provide?","options":["Interactive navigation","Colour management","Page numbering","Image cropping"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Interactive navigation.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Interactivity and Hyperlinks","dok":2,"question":"Why link to a supporting document?","options":["To let viewers open related information","To change every slide","To remove the title","To disable sharing"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: To let viewers open related information.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Interactivity and Hyperlinks","dok":2,"question":"A link points to the wrong slide. What should the author do?","options":["Edit its destination","Change the monitor","Delete the operating system","Add more animations"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Edit its destination.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Desktop Publishing and Colour","dok":2,"question":"Which item is commonly created with desktop publishing software?","options":["A brochure","A processor","A network switch","A keyboard driver"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: A brochure.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Desktop Publishing and Colour","dok":2,"question":"What is the purpose of page margins?","options":["Provide space around page content","Create sound effects","Connect to the internet","Animate headings"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Provide space around page content.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Desktop Publishing and Colour","dok":2,"question":"Which tool places text at a chosen position?","options":["Text box","Slide transition","Browser tab","Recycle Bin"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Text box.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Desktop Publishing and Colour","dok":2,"question":"What is WordArt commonly used for?","options":["Creating decorative text","Checking internet speed","Backing up files","Creating passwords"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Creating decorative text.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Desktop Publishing and Colour","dok":2,"question":"What does cropping an image do?","options":["Removes unwanted outer parts","Adds more pages","Changes a hyperlink","Adds a transition"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Removes unwanted outer parts.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Desktop Publishing and Colour","dok":2,"question":"Why use alignment guides in page layout?","options":["To position objects neatly and consistently","To check facts","To create an account","To remove margins"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: To position objects neatly and consistently.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Desktop Publishing and Colour","dok":2,"question":"Which colour model is commonly associated with screens?","options":["RGB","CMYK","ASCII","Grayscale only"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: RGB.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Desktop Publishing and Colour","dok":2,"question":"Which colour model is commonly used for full-colour printing?","options":["CMYK","RGB only","HTML","Unicode"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: CMYK.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Desktop Publishing and Colour","dok":2,"question":"Why can printed colours differ from screen colours?","options":["Screens emit light while printers use ink or toner","Printers use transitions","Screens contain paper","File names change colours"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Screens emit light while printers use ink or toner.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Desktop Publishing and Colour","dok":2,"question":"What is a colour profile used for?","options":["Describing how a device reproduces colour","Setting passwords","Choosing page numbers","Creating hyperlinks"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Describing how a device reproduces colour.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Applied ICT","dok":3,"question":"A school is preparing survey results. What is a sensible presentation process?","options":["Organise data, choose a chart, label it and review","Add animations and ignore the data","Use random colours and omit labels","Put everything in one paragraph"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Organise data, choose a chart, label it and review.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Applied ICT","dok":3,"question":"Classmates cannot open a shared presentation. What should be checked?","options":["Sharing permissions and link settings","Transition speed","Title font only","Printer paper size"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Sharing permissions and link settings.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Applied ICT","dok":3,"question":"A printed flyer has tiny text and poor contrast. What should be improved?","options":["Readable text and strong contrast","More tiny text","More unrelated effects","Hide the date"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Readable text and strong contrast.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Applied ICT","dok":3,"question":"A presenter needs to jump to sections during questions. What is useful?","options":["Working internal hyperlinks","Different fonts on every slide","Long paragraphs","An unlabelled chart"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Working internal hyperlinks.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Applied ICT","dok":3,"question":"Two team members overwrite each other's work. What can help?","options":["Use collaboration permissions and version history","Share one password","Delete the file after editing","Turn slides into pictures"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Use collaboration permissions and version history.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Applied ICT","dok":3,"question":"A chart is confusing. Which improvement is best?","options":["Add a title, labels and suitable chart type","Remove all labels","Use many 3D effects","Make it smaller than the footnote"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Add a title, labels and suitable chart type.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Applied ICT","dok":3,"question":"A publication looks crowded. What should the designer do?","options":["Add space, align objects and organise sections","Add more text","Use more decorative fonts","Cover words with images"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Add space, align objects and organise sections.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Applied ICT","dok":3,"question":"A teacher wants learners to read but not edit a presentation. Which permission is suitable?","options":["View-only","Editor for everyone","Public editing","Owner access for everyone"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: View-only.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Applied ICT","dok":3,"question":"What should be checked before submitting a presentation?","options":["Content, spelling, links, layout and media","Only the file name","Random animations","Delete references"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Content, spelling, links, layout and media.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]},{"topic":"Applied ICT","dok":3,"question":"A school wants a clear one-page exhibition flyer. Which layout is best?","options":["Clear heading, key details, relevant images and spacing","One crowded paragraph","Many unrelated fonts","Tiny date and venue"],"answer":0,"solution":["Identify the ICT task or concept described in the question.","The best answer is: Clear heading, key details, relevant images and spacing.","This choice supports clear, effective and responsible use of presentation or desktop-publishing tools."]}];
+originalQuestions.push(...extraQuestions);
+
+/* ============================================================
+   SHUFFLE HELPERS
+   ============================================================ */
+function shuffleArray(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function shuffleExam(bank){
+  const copy = bank.map(q=>({
+    topic: q.topic,
+    dok:   q.dok,
+    question: q.question,
+    diagram:  q.diagram || null,
+    options:  q.options.slice(),
+    answer:   q.answer,
+    solution: q.solution.slice()
+  }));
+
+  shuffleArray(copy);
+
+  copy.forEach(q=>{
+    const idx = [0,1,2,3];
+    shuffleArray(idx);
+    const newOptions = idx.map(i=>q.options[i]);
+    const newAnswer  = idx.indexOf(q.answer);
+    q.options = newOptions;
+    q.answer  = newAnswer;
+  });
+
+  return copy;
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let currentQuestions = [];
+let currentQuestion  = 0;
+let userAnswers     = [];
+let score           = 0;
+let studentName     = "";
+
+let studentClass    = "";
+
+const EXAM_SECONDS = 45 * 60;
+let timeLeft       = EXAM_SECONDS;
+let timerInterval  = null;
+let examActive     = false;
+
+/* ============================================================
+   START
+   ============================================================ */
+function startTest(){
+  const name = document.getElementById('studentName').value.trim();
+  const cls  = document.getElementById('studentClass').value.trim();
+
+  if(!name){ alert("Please enter your name to begin the exam."); return; }
+  if(!cls){  alert("Please enter your class."); return; }
+
+  studentName  = name.substring(0,50);
+  studentClass = cls.substring(0,50);
+
+  currentQuestions = shuffleExam(originalQuestions).slice(0,30);
+
+  userAnswers     = new Array(currentQuestions.length).fill(null);
+  currentQuestion = 0;
+  timeLeft        = EXAM_SECONDS;
+  examActive      = true;
+
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('testScreen').classList.remove('hidden');
+  document.getElementById('resultsScreen').classList.add('hidden');
+  document.getElementById('studentDisplay').textContent = `${studentName} | ${studentClass}`;
+
+  startTimer();
+  loadQuestion();
+  updateProgress();
+  updateSubmitButtonState();
+}
+
+/* ============================================================
+   TIMER
+   ============================================================ */
+function startTimer(){
+  clearInterval(timerInterval);
+  updateTimerDisplay();
+
+  timerInterval = setInterval(()=>{
+    if(!examActive) return;
+    timeLeft--;
+
+    if(timeLeft <= 0){
+      clearInterval(timerInterval);
+      autoSubmit();
+      return;
+    }
+    updateTimerDisplay();
+  },1000);
+}
+
+function updateTimerDisplay(){
+  const el = document.getElementById('timerDisplay');
+  const m = Math.floor(timeLeft/60);
+  const s = timeLeft % 60;
+  el.textContent = `⏱️ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.classList.remove('warning','critical');
+  if(timeLeft <= 60) el.classList.add('critical');
+  else if(timeLeft <= 300) el.classList.add('warning');
+}
+
+function autoSubmit(){
+  examActive = false;
+  finalizeSubmission();
+  setTimeout(()=> alert("⏰ Time is up! Your exam has been submitted automatically."), 100);
+}
+
+/* ============================================================
+   QUESTION RENDERING
+   ============================================================ */
+function loadQuestion(){
+  const q = currentQuestions[currentQuestion];
+  const container = document.getElementById('questionContainer');
+  const topicClass = q.topic === "Plane Shapes" ? "plane"
+                   : q.topic === "Prisms"       ? "prism"
+                   : q.topic === "Cylinders"    ? "cylinder"
+                   : q.topic === "Cones"        ? "cone"
+                   : "solid";
+
+  container.innerHTML = `
+    <h3 style="color:var(--primary); border-bottom:2px solid var(--accent); padding-bottom:10px;">
+      ${q.topic}
+      <span class="topic-tag ${topicClass}">${q.topic}</span>
+      <span class="dok-badge dok${q.dok}">DoK ${q.dok}</span>
+    </h3>
+    <div class="q-text">${q.question}</div>
+    ${q.diagram ? `<div class="diagram-box">${q.diagram}</div>` : ''}
+    <div style="margin:25px 0;">
+      <p style="font-weight:bold; color:var(--primary); font-size:17px; background:#e8f4fc; padding:10px; border-radius:8px;">
+        Select your answer:
+      </p>
+      ${q.options.map((opt,i)=>`
+        <label class="option-label ${userAnswers[currentQuestion]===i?'selected':''}">
+          <input type="radio" name="answer" value="${i}"
+                 ${userAnswers[currentQuestion]===i?'checked':''}
+                 onchange="selectAnswer(${i})">
+          <span style="font-weight:bold; color:var(--accent); font-size:16px;">${String.fromCharCode(65+i)}.</span>
+          <span style="font-size:16px;">${opt}</span>
+        </label>
+      `).join('')}
+    </div>
+  `;
+
+  document.getElementById('currentQ').textContent = currentQuestion + 1;
+}
+
+function selectAnswer(index){
+  if(!examActive) return;
+  userAnswers[currentQuestion] = index;
+  const labels = document.querySelectorAll('.option-label');
+  labels.forEach((l,i)=> l.classList.toggle('selected', i===index));
+}
+
+function nextQuestion(){
+  if(!examActive) return;
+
+  if(currentQuestion < currentQuestions.length - 1){
+    currentQuestion++;
+    loadQuestion();
+    updateProgress();
+    updateSubmitButtonState();
+  } else {
+    // ✅ On last question — go straight to submit flow
+    submitTest();
+  }
+}
+
+function prevQuestion(){
+  if(!examActive) return;
+  if(currentQuestion > 0){
+    currentQuestion--;
+    loadQuestion();
+    updateProgress();
+    updateSubmitButtonState();
+  }
+}
+
+function updateProgress(){
+  const pct = ((currentQuestion + 1) / currentQuestions.length) * 100;
+  document.getElementById('progressFill').style.width = `${pct}%`;
+}
+
+/* ============================================================
+   ✅ SUBMIT BUTTON STATE
+   ============================================================ */
+function updateSubmitButtonState(){
+  const submitBtn = document.getElementById('submitBtn');
+  const nextBtn   = document.getElementById('nextBtn');
+  if(!submitBtn || !nextBtn) return;
+
+  const isLast = currentQuestion === currentQuestions.length - 1;
+
+  if(isLast){
+    submitBtn.textContent = '✓ Finish & Submit';
+    submitBtn.style.background = 'linear-gradient(135deg,#e74c3c 0%,#c0392b 100%)';
+    submitBtn.style.transform = 'scale(1.08)';
+    submitBtn.style.boxShadow = '0 6px 20px rgba(231,76,60,0.5)';
+    nextBtn.textContent = 'Submit ▶';
+    nextBtn.style.background = 'linear-gradient(135deg,#e67e22 0%,#d35400 100%)';
+  } else {
+    submitBtn.textContent = '✓ Submit Exam';
+    submitBtn.style.background = 'linear-gradient(135deg,#e74c3c 0%,#c0392b 100%)';
+    submitBtn.style.transform = '';
+    submitBtn.style.boxShadow = '0 4px 6px rgba(231,76,60,0.2)';
+    nextBtn.textContent = 'Next ▶';
+    nextBtn.style.background = 'linear-gradient(135deg,var(--green) 0%,#27ae60 100%)';
+  }
+}
+
+/* ============================================================
+   ✅ CUSTOM CONFIRM MODAL (bypasses browser confirm blocking)
+   ============================================================ */
+function showConfirm(message, onConfirm){
+  // Remove any existing modal
+  const old = document.getElementById('confirmModal');
+  if(old) old.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'confirmModal';
+  modal.style.cssText = `
+    position:fixed; inset:0; background:rgba(0,0,0,0.55);
+    display:flex; align-items:center; justify-content:center;
+    z-index:9999; padding:20px;
+  `;
+  modal.innerHTML = `
+    <div style="background:#fff; border-radius:12px; padding:25px;
+                max-width:440px; width:100%; box-shadow:0 10px 40px rgba(0,0,0,0.3);">
+      <h3 style="margin:0 0 12px; color:#2c3e50;">Confirm Submission</h3>
+      <p style="white-space:pre-line; margin:0 0 20px; color:#444; font-size:15px;">${message}</p>
+      <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+        <button id="confirmNo" style="background:linear-gradient(135deg,#95a5a6 0%,#7f8c8d 100%); padding:10px 22px; margin:0;">Cancel</button>
+        <button id="confirmYes" style="background:linear-gradient(135deg,#e74c3c 0%,#c0392b 100%); padding:10px 22px; margin:0; font-weight:700;">Yes, Submit</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  document.getElementById('confirmNo').onclick  = () => modal.remove();
+  document.getElementById('confirmYes').onclick = () => {
+    modal.remove();
+    onConfirm();
+  };
+}
+
+/* ============================================================
+   SUBMIT & RESULTS
+   ============================================================ */
+function submitTest(){
+  if(!examActive) return;
+
+  const unanswered = userAnswers.filter(a => a === null).length;
+  const notLast    = currentQuestion < currentQuestions.length - 1;
+
+  let message = '';
+  if(notLast){
+    message += `⚠️ You are on question ${currentQuestion + 1} of ${currentQuestions.length}.\n\n`;
+  }
+  if(unanswered > 0){
+    message += `📝 You have ${unanswered} unanswered question(s).\n\n`;
+  }
+  message += 'Are you sure you want to submit your exam?';
+
+  showConfirm(message, doSubmit);
+}
+
+function doSubmit(){
+  examActive = false;
+  clearInterval(timerInterval);
+  finalizeSubmission();
+}
+
+function finalizeSubmission(){
+  score = 0;
+  for(let i=0;i<currentQuestions.length;i++){
+    if(userAnswers[i] === currentQuestions[i].answer) score++;
+  }
+  document.getElementById('testScreen').classList.add('hidden');
+  document.getElementById('resultsScreen').classList.remove('hidden');
+  showResults();
+}
+
+function showResults(){
+  const total      = currentQuestions.length;
+  const percentage = (score/total*100).toFixed(1);
+  const timeUsed   = EXAM_SECONDS - timeLeft;
+
+  document.getElementById('studentInfo').innerHTML = `
+    <div style="display:flex; align-items:center;">
+      <div style="font-size:40px; margin-right:15px; color:var(--primary);">👤</div>
+      <div>
+        <h3 style="margin:0 0 10px; color:var(--primary);">Student: <span style="color:var(--accent);">${escapeHtml(studentName)}</span></h3>
+        <p style="margin:5px 0;"><strong>Class:</strong> ${escapeHtml(studentClass)}</p>
+        <p style="margin:5px 0;"><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+        <p style="margin:5px 0;"><strong>Time Used:</strong> ${Math.floor(timeUsed/60)}m ${timeUsed%60}s</p>
+        <p style="margin:5px 0;"><strong>Teacher:</strong> MADAM RUTH</p>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('finalScore').innerHTML = `
+    <div style="font-size:24px; font-weight:bold; margin-bottom:10px;">Exam Results</div>
+    <div style="display:flex; justify-content:center; gap:30px; flex-wrap:wrap;">
+      <div style="background:rgba(255,255,255,0.2); padding:10px 20px; border-radius:10px;">✅ <strong>Correct:</strong> ${score}/${total}</div>
+      <div style="background:rgba(255,255,255,0.2); padding:10px 20px; border-radius:10px;">📊 <strong>Percentage:</strong> ${percentage}%</div>
+      <div style="background:rgba(255,255,255,0.2); padding:10px 20px; border-radius:10px;">🏆 <strong>Grade:</strong> ${getGrade(percentage)}</div>
+    </div>
+    <div style="margin-top:15px; font-size:14px; opacity:0.85;">Prepared by: YOUNG EXECUTIVE | Saviour SHS ICT</div>
+  `;
+
+  let html = '<h3 style="color:var(--primary); border-bottom:2px solid var(--accent); padding-bottom:10px;">Detailed Results</h3>';
+
+  currentQuestions.forEach((q,index)=>{
+    const ua = userAnswers[index];
+    const isCorrect = ua === q.answer;
+    const uaText = ua !== null ? `${String.fromCharCode(65+ua)}. ${q.options[ua]}` : 'Not answered';
+    const caText = `${String.fromCharCode(65+q.answer)}. ${q.options[q.answer]}`;
+
+    const solHtml = q.solution.map(step=>{
+      if(step.startsWith('∴')){
+        return `<div class="solution-final">${step}</div>`;
+      }
+      if(step.startsWith('Strategy') || step.startsWith('Method') || step.startsWith('Part')){
+        return `<div class="solution-step"><strong>${step}</strong></div>`;
+      }
+      if(/[=×÷√]/.test(step) && step.length < 70){
+        return `<div class="solution-step"><span class="solution-equation">${step}</span></div>`;
+      }
+      return `<div class="solution-step">${step || '&nbsp;'}</div>`;
+    }).join('');
+
+    const topicClass = q.topic === "Plane Shapes" ? "plane"
+                     : q.topic === "Prisms"       ? "prism"
+                     : q.topic === "Cylinders"    ? "cylinder"
+                     : q.topic === "Cones"        ? "cone"
+                     : "solid";
+
+    html += `
+      <div class="${isCorrect?'result-correct':'result-incorrect'}" style="margin-bottom:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h4 style="margin:0; color:var(--primary);">
+            Question ${index+1}: ${q.topic}
+            <span class="topic-tag ${topicClass}">${q.topic}</span>
+            <span class="dok-badge dok${q.dok}">DoK ${q.dok}</span>
+          </h4>
+          <span style="font-size:24px;">${isCorrect?'✅':'❌'}</span>
+        </div>
+        <div class="q-text" style="margin:12px 0;">${q.question}</div>
+        ${q.diagram ? `<div class="diagram-box">${q.diagram}</div>` : ''}
+        <p><strong>Your answer:</strong> <span style="color:${isCorrect?'#28a745':'#dc3545'}; font-weight:bold;">${uaText}</span></p>
+        <p><strong>Correct answer:</strong> <span style="color:#28a745; font-weight:bold;">${caText}</span></p>
+        <button onclick="toggleSolution(${index})"
+                style="background:linear-gradient(135deg,var(--accent) 0%,#2980b9 100%); padding:8px 15px; font-size:14px; margin-top:10px;">
+          View Solution
+        </button>
+        <div id="solution-${index}" style="display:none; margin-top:15px; padding:15px; background:#f8f9fa; border-radius:5px; border-left:3px solid var(--accent);">
+          <h5 style="margin-top:0; color:var(--primary); border-bottom:1px solid #ddd; padding-bottom:5px;">Step-by-Step Solution</h5>
+          ${solHtml}
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById('resultsContainer').innerHTML = html;
+}
+
+function toggleSolution(questionIndex){
+  const div = document.getElementById(`solution-${questionIndex}`);
+  const btn = div.previousElementSibling;
+  if(div.style.display === 'none'){
+    div.style.display = 'block';
+    btn.textContent = 'Hide Solution';
+    btn.style.background = 'linear-gradient(135deg,#95a5a6 0%,#7f8c8d 100%)';
+  } else {
+    div.style.display = 'none';
+    btn.textContent = 'View Solution';
+    btn.style.background = 'linear-gradient(135deg,var(--accent) 0%,#2980b9 100%)';
+  }
+}
+
+function getGrade(p){
+  p = parseFloat(p);
+  if(p >= 90) return "A+ (Excellent)";
+  if(p >= 80) return "A (Very Good)";
+  if(p >= 70) return "B+ (Good)";
+  if(p >= 60) return "B (Satisfactory)";
+  if(p >= 50) return "C (Pass)";
+  return "F (Needs Improvement)";
+}
+
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+/* ============================================================
+   RESTART
+   ============================================================ */
+function restartTest(){
+  examActive = false;
+  clearInterval(timerInterval);
+  currentQuestion = 0;
+  userAnswers = [];
+  score = 0;
+  studentName = "";
+  studentClass = "";
+  timeLeft = EXAM_SECONDS;
+
+  document.getElementById('resultsScreen').classList.add('hidden');
+  document.getElementById('testScreen').classList.add('hidden');
+  document.getElementById('loginScreen').classList.remove('hidden');
+  document.getElementById('studentName').value = '';
+  document.getElementById('studentClass').value = '';
+  document.getElementById('studentName').focus();
+}
+
+/* ============================================================
+   KEYBOARD SHORTCUTS
+   ============================================================ */
+document.addEventListener('keydown', function(e){
+  // Don't intercept keys while the confirm modal is open
+  if(document.getElementById('confirmModal')) return;
+
+  const testScreen = document.getElementById('testScreen');
+  if(testScreen.classList.contains('hidden') || !examActive) return;
+
+  if(e.key === 'ArrowRight' || e.key === ' '){ e.preventDefault(); nextQuestion(); }
+  if(e.key === 'ArrowLeft'){ e.preventDefault(); prevQuestion(); }
+  if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){ e.preventDefault(); submitTest(); }
+
+  if(e.key >= '1' && e.key <= '4'){
+    e.preventDefault();
+    const idx = parseInt(e.key) - 1;
+    selectAnswer(idx);
+    const radios = document.querySelectorAll('input[name="answer"]');
+    if(radios[idx]) radios[idx].checked = true;
+  }
+  if(e.key >= 'a' && e.key <= 'd'){
+    e.preventDefault();
+    const idx = e.key.charCodeAt(0) - 97;
+    selectAnswer(idx);
+    const radios = document.querySelectorAll('input[name="answer"]');
+    if(radios[idx]) radios[idx].checked = true;
+  }
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+window.onload = function(){
+  console.log("Saviour SHS — Year 3 ICT First Semester CBT loaded");
+  console.log(`Question bank: ${originalQuestions.length} questions`);
+  const dist = {A:0,B:0,C:0,D:0};
+  originalQuestions.forEach(q => dist[String.fromCharCode(65+q.answer)]++);
+  console.log("Source answer distribution:", dist);
+  const dokCounts = {2:0,3:0};
+  originalQuestions.forEach(q => dokCounts[q.dok]++);
+  console.log("DoK distribution:", dokCounts);
+  document.getElementById('studentName').focus();
+};
+</script>
+</body>
+</html>
